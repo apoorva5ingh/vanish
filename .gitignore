@@ -1,0 +1,8 @@
+# © 2026 Apoorva Deep Singh. All rights reserved.
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.env
+browser-profile/

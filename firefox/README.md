@@ -1,0 +1,4 @@
+# Firefox build
+© 2026 Apoorva Deep Singh. All rights reserved.
+
+This folder is a complete generated build. It uses MV3 background scripts instead of a Chromium service worker and a Gecko extension ID. Run `python3 scripts/build.py` after edits to `extension/` to regenerate it. Firefox 128+ is required; use an up-to-date release. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `firefox/manifest.json`. Temporary add-ons disappear on restart; a persistent installation in standard Firefox generally needs a signed XPI (Mozilla's unlisted signing route is an option). For network-event counters, open `about:config`, set `extensions.dnr.feedback` to `true`, and reload the temporary add-on. Restore that preference if no longer needed. Filtering itself does not depend on debug feedback. Not live-tested in Firefox.

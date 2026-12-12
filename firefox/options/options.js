@@ -1,0 +1,15 @@
+/* © 2026 Apoorva Deep Singh. All rights reserved. */
+(() => {
+  'use strict';const {$,send,theme,message}=UI;let data,busy=false;
+  async function render(){data=await send('status');const s=data.settings;theme(s.theme);$('theme').value=s.theme;$('enabled').checked=s.enabled;$('remote').checked=s.remoteEnabled;$('url').value=s.configUrl;$('total').textContent=data.total.toLocaleString();$('configStatus').textContent=`Active config v${data.version} · ${data.remoteStatus}`;const list=$('list');list.replaceChildren();if(!s.allowlist.length){const li=document.createElement('li');li.textContent='No exceptions';list.append(li);}for(const host of s.allowlist){const li=document.createElement('li'),span=document.createElement('span'),button=document.createElement('button');span.textContent=host;button.textContent='Remove';button.addEventListener('click',()=>act(()=>send('patch',{value:{allowlist:data.settings.allowlist.filter(h=>h!==host)}}),'Removed '+host));li.append(span,button);list.append(li);}}
+  async function act(fn,note='Saved.'){if(busy)return;busy=true;document.querySelectorAll('button,input,select').forEach(e=>e.disabled=true);try{const result=await fn();message(typeof result==='string'?result:note);}catch(e){message(e.message,true);}finally{busy=false;document.querySelectorAll('button,input,select').forEach(e=>e.disabled=false);await render().catch(e=>message(e.message,true));}}
+  $('theme').addEventListener('change',()=>act(()=>send('patch',{value:{theme:$('theme').value}})));
+  $('enabled').addEventListener('change',()=>act(()=>send('patch',{value:{enabled:$('enabled').checked}})));
+  $('add').addEventListener('submit',e=>{e.preventDefault();act(async()=>{const h=Vanish.normalizeHost($('host').value);await send('site',{host:h,disabled:true});$('host').value='';},'Site added.');});
+  const save=()=>send('patch',{value:{remoteEnabled:$('remote').checked,configUrl:$('url').value}});
+  $('save').addEventListener('click',()=>act(save));$('refresh').addEventListener('click',()=>act(async()=>{await save();return send('refresh');}));
+  $('reset').addEventListener('click',()=>{if(confirm('Reset all local counters?'))act(()=>send('reset'),'Stats reset.');});
+  $('export').addEventListener('click',()=>{if(!data)return;const blob=new Blob([JSON.stringify({copyright:Vanish.COPYRIGHT,format:1,settings:data.settings},null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='vanish-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Settings exported.');});
+  $('import').addEventListener('change',()=>{const f=$('import').files[0];if(!f)return;act(async()=>{if(f.size>65536)throw Error('Settings file too large.');const value=JSON.parse(await f.text());if(value.format!==1||!value.settings)throw Error('Not a Vanish settings file.');await send('settings',{value:Vanish.settings(value.settings)});},'Settings imported.');$('import').value='';});
+  render().catch(e=>message(e.message,true));
+})();

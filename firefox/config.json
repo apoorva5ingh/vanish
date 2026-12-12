@@ -1,0 +1,67 @@
+{
+  "copyright": "© 2026 Apoorva Deep Singh. All rights reserved.",
+  "version": 1,
+  "youtube": {
+    "player": [
+      "#movie_player",
+      ".html5-video-player"
+    ],
+    "adState": [
+      ".ad-showing",
+      ".ad-interrupting"
+    ],
+    "adEvidence": [
+      ".ytp-ad-preview-container",
+      ".ytp-ad-text",
+      ".ytp-ad-simple-ad-badge",
+      ".ytp-ad-player-overlay",
+      ".ytp-ad-skip-button-container",
+      ".ytp-ad-duration-remaining"
+    ],
+    "skip": [
+      ".ytp-skip-ad-button",
+      ".ytp-ad-skip-button",
+      ".ytp-ad-skip-button-modern",
+      ".ytp-ad-skip-button-container button"
+    ],
+    "cosmetic": [
+      "ytd-display-ad-renderer",
+      "ytd-ad-slot-renderer",
+      "ytd-promoted-sparkles-web-renderer",
+      "ytd-promoted-video-renderer",
+      "ytd-in-feed-ad-layout-renderer",
+      "ytd-banner-promo-renderer",
+      "ytd-companion-slot-renderer",
+      "ytd-action-companion-ad-renderer",
+      "ytd-player-legacy-desktop-watch-ads-renderer",
+      "ytd-video-masthead-ad-v3-renderer",
+      "ytm-promoted-sparkles-web-renderer",
+      "ytm-ad-slot-renderer",
+      "ytm-promoted-video-renderer",
+      "#masthead-ad",
+      "#player-ads",
+      ".ytp-ad-overlay-container",
+      ".ytp-ad-image-overlay"
+    ]
+  },
+  "general": {
+    "cosmetic": [
+      "ins.adsbygoogle",
+      ".adsbygoogle",
+      "div[id^=\"google_ads_iframe_\"]",
+      "iframe[id^=\"google_ads_iframe_\"]",
+      "div[id^=\"div-gpt-ad-\"]",
+      "[data-ad-slot]",
+      ".taboola-ad",
+      ".outbrain-ad",
+      ".advertisement-banner",
+      ".ad-banner-container"
+    ]
+  },
+  "settings": {
+    "accelerate": true,
+    "seek": true,
+    "maxRate": 16,
+    "watchdogMs": 25000
+  }
+}
